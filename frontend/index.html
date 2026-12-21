@@ -8,12 +8,10 @@
 </head>
 <body>
     <main class="container">
-        <!-- [CAMBIAR] Encabezado principal -->
         <h1>Gestión de Vuelos</h1>
 
         <div id="mensaje" class="mensaje oculto" role="status"></div>
 
-       
         <section class="panel">
             <h2 id="form-titulo">Registrar vuelo</h2>
             <form id="form-vuelo">
@@ -22,55 +20,61 @@
                 <div class="fila-campos">
                     <label for="numero_vuelo">
                         Número de vuelo *
-                        <input type="text" id="numero_vuelo" maxlength="10" required placeholder="Ej. AA123">
+                        <input type="text" id="numero_vuelo" maxlength="6" required placeholder="Ej. AA123">
                     </label>
 
                     <label for="aerolinea">
                         Aerolínea *
-                        <input type="text" id="aerolinea" maxlength="100" required placeholder="Ej. Avianca">
+                        <input type="text" id="aerolinea" maxlength="60" required placeholder="Ej. Avianca">
                     </label>
                 </div>
 
-                <label for="origen">
-                    Origen *
-                    <input type="text" id="origen" maxlength="100" required placeholder="Ej. Bogotá">
-                </label>
+                <div class="fila-campos">
+                    <label for="origen">
+                        Origen (código IATA, 3 letras) *
+                        <input type="text" id="origen" maxlength="3" pattern="[A-Za-z]{3}" required placeholder="Ej. UIO">
+                    </label>
 
-                <label for="destino">
-                    Destino *
-                    <input type="text" id="destino" maxlength="100" required placeholder="Ej. Medellín">
-                </label>
+                    <label for="destino">
+                        Destino (código IATA, 3 letras) *
+                        <input type="text" id="destino" maxlength="3" pattern="[A-Za-z]{3}" required placeholder="Ej. GYE">
+                    </label>
+                </div>
 
-                <label for="fecha_salida">
-                    Fecha de salida *
-                    <input type="date" id="fecha_salida" required>
-                </label>
+                <div class="fila-campos">
+                    <label for="fecha_salida">
+                        Fecha y hora de salida *
+                        <input type="datetime-local" id="fecha_salida" required>
+                    </label>
 
-                <label for="fecha_llegada">
-                    Fecha de llegada *
-                    <input type="date" id="fecha_llegada" required>
-                </label>
+                    <label for="fecha_llegada">
+                        Fecha y hora de llegada *
+                        <input type="datetime-local" id="fecha_llegada" required>
+                    </label>
+                </div>
 
-                <label for="estado">
-                    Estado *
-                    <select id="estado" required>
-                        <option value="">Seleccione...</option>
-                        <option value="programado">Programado</option>
-                        <option value="en_vuelo">En vuelo</option>
-                        <option value="aterrizado">Aterrizado</option>
-                        <option value="cancelado">Cancelado</option>
-                    </select>
-                </label>
+                <div class="fila-campos">
+                    <label for="estado">
+                        Estado *
+                        <select id="estado" required>
+                            <option value="">Seleccione...</option>
+                            <option value="programado">Programado</option>
+                            <option value="en_vuelo">En vuelo</option>
+                            <option value="aterrizado">Aterrizado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </label>
 
-                <label for="capacidad">
-                    Capacidad *
-                    <input type="number" id="capacidad" min="0" step="1" required placeholder="0">
-                </label>
+                    <label for="capacidad">
+                        Capacidad *
+                        <input type="number" id="capacidad" min="1" step="1" required placeholder="120">
+                    </label>
 
-                <label for="precio_base">
-                    Precio base ($)
-                    <input type="number" id="precio_base" min="0" step="0.01" placeholder="0.00">
-                </label>
+                    <label for="precio_base">
+                        Precio base ($) *
+                        <input type="number" id="precio_base" min="0" step="0.01" required placeholder="89.99">
+                    </label>
+                </div>
 
                 <div class="acciones-form">
                     <button type="submit" id="btn-guardar">Guardar</button>
@@ -79,7 +83,6 @@
             </form>
         </section>
 
-        <!-- Tabla de registros -->
         <section class="panel">
             <div class="cabecera-tabla">
                 <h2>Listado</h2>
@@ -90,7 +93,6 @@
                 <table>
                     <thead>
                         <tr>
-                            <!-- [CAMBIAR] Encabezados de columna -->
                             <th>ID</th>
                             <th>Número de vuelo</th>
                             <th>Aerolínea</th>
@@ -106,7 +108,7 @@
                     </thead>
                     <tbody id="tabla-cuerpo">
                         <tr>
-                            <td colspan="8" class="texto-centro">Cargando...</td>
+                            <td colspan="11" class="texto-centro">Cargando...</td>
                         </tr>
                     </tbody>
                 </table>
