@@ -1,0 +1,14 @@
+{
+  "name": "aerolinea-backend",
+  "version": "1.0.0",
+  "description": "API REST CRUD para la gestión de vuelos con Express y PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
