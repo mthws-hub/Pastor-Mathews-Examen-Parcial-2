@@ -20,6 +20,7 @@ services:
       - red_plantilla
 
   backend:
+    image: mthwssd/aerolinea-backend:v1
     build: ./backend
     container_name: aerolinea_backend
     environment:
@@ -38,7 +39,7 @@ services:
       - red_plantilla
 
   frontend:
-
+    image: mthwssd/aerolinea-frontend:v1
     build: ./frontend
     container_name: aerolinea_frontend
     ports:
