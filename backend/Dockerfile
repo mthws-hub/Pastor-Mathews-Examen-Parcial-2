@@ -1,9 +1,12 @@
-FROM postgres:17-alpine
+FROM node:20-alpine
 
-ENV POSTGRES_DB=aerolinea_db
-ENV POSTGRES_USER=admin
-ENV POSTGRES_PASSWORD=admin123
+WORKDIR /app
 
-COPY init.sql /docker-entrypoint-initdb.d/01-init.sql
+COPY package*.json ./
+RUN npm install --omit=dev
+
+COPY server.js ./
 
 EXPOSE 3000
+
+CMD ["node", "server.js"]

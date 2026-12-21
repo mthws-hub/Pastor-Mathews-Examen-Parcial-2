@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Vuelos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <!-- [CAMBIAR] Encabezado principal -->
+        <h1>Gestión de Vuelos</h1>
+
+        <div id="mensaje" class="mensaje oculto" role="status"></div>
+
+       
+        <section class="panel">
+            <h2 id="form-titulo">Registrar vuelo</h2>
+            <form id="form-vuelo">
+                <input type="hidden" id="vuelo-id">
+
+                <div class="fila-campos">
+                    <label for="numero_vuelo">
+                        Número de vuelo *
+                        <input type="text" id="numero_vuelo" maxlength="10" required placeholder="Ej. AA123">
+                    </label>
+
+                    <label for="aerolinea">
+                        Aerolínea *
+                        <input type="text" id="aerolinea" maxlength="100" required placeholder="Ej. Avianca">
+                    </label>
+                </div>
+
+                <label for="origen">
+                    Origen *
+                    <input type="text" id="origen" maxlength="100" required placeholder="Ej. Bogotá">
+                </label>
+
+                <label for="destino">
+                    Destino *
+                    <input type="text" id="destino" maxlength="100" required placeholder="Ej. Medellín">
+                </label>
+
+                <label for="fecha_salida">
+                    Fecha de salida *
+                    <input type="date" id="fecha_salida" required>
+                </label>
+
+                <label for="fecha_llegada">
+                    Fecha de llegada *
+                    <input type="date" id="fecha_llegada" required>
+                </label>
+
+                <label for="estado">
+                    Estado *
+                    <select id="estado" required>
+                        <option value="">Seleccione...</option>
+                        <option value="programado">Programado</option>
+                        <option value="en_vuelo">En vuelo</option>
+                        <option value="aterrizado">Aterrizado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </label>
+
+                <label for="capacidad">
+                    Capacidad *
+                    <input type="number" id="capacidad" min="0" step="1" required placeholder="0">
+                </label>
+
+                <label for="precio_base">
+                    Precio base ($)
+                    <input type="number" id="precio_base" min="0" step="0.01" placeholder="0.00">
+                </label>
+
+                <div class="acciones-form">
+                    <button type="submit" id="btn-guardar">Guardar</button>
+                    <button type="button" id="btn-cancelar" class="secundario oculto">Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla de registros -->
+        <section class="panel">
+            <div class="cabecera-tabla">
+                <h2>Listado</h2>
+                <button type="button" id="btn-recargar" class="secundario">Recargar</button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <!-- [CAMBIAR] Encabezados de columna -->
+                            <th>ID</th>
+                            <th>Número de vuelo</th>
+                            <th>Aerolínea</th>
+                            <th>Origen</th>
+                            <th>Destino</th>
+                            <th>Fecha salida</th>
+                            <th>Fecha llegada</th>
+                            <th>Estado</th>
+                            <th>Capacidad</th>
+                            <th>Precio base</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-cuerpo">
+                        <tr>
+                            <td colspan="8" class="texto-centro">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
