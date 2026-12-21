@@ -1,0 +1,56 @@
+services:
+  db:
+    image: mthwssd/aerolinea-db:v1
+    build: ./database
+    container_name: aerolinea_db
+    environment:
+      POSTGRES_DB: aerolinea_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d aerolinea_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - red_plantilla
+
+  backend:
+    build: ./backend
+    container_name: aerolinea_backend
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: aerolinea_db
+      DB_USER: admin
+      DB_PASSWORD: admin123
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - red_plantilla
+
+  frontend:
+
+    build: ./frontend
+    container_name: aerolinea_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - red_plantilla
+
+volumes:
+  pgdata:
+
+networks:
+  red_plantilla:
+    driver: bridge
