@@ -9,11 +9,11 @@ const RUTA_RECURSO = '/api/vuelos';
 
 const ESTADOS_VALIDOS = ['programado', 'en_vuelo', 'aterrizado', 'cancelado'];
 
-const REGEX_FECHA = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})?$/;
+const REGEX_FECHA = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,6})?)?/;
 
 const pool = new Pool({
     host: process.env.DB_HOST || 'db',
-    port: Number(process.env.DB_PORT) || 5432, // Corregido: PostgreSQL escucha en 5432, no 3000.
+    port: Number(process.env.DB_PORT) || 5432,
     database: process.env.DB_NAME || 'aerolinea_db',
     user: process.env.DB_USER || 'admin',
     password: process.env.DB_PASSWORD || 'admin123'

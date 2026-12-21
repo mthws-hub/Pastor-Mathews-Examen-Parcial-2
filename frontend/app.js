@@ -18,8 +18,6 @@ const inputFechaLlegada = document.getElementById('fecha_llegada');
 const inputEstado = document.getElementById('estado');
 const inputCapacidad = document.getElementById('capacidad');
 const inputPrecioBase = document.getElementById('precio_base');
-const inputPrecio = document.getElementById('precio');
-const inputStock = document.getElementById('stock');
 
 let timerMensaje = null;
 
@@ -38,6 +36,19 @@ function crearCelda(texto) {
     return td;
 }
 
+// Convierte '2026-12-21T08:00:00.000Z' en '2026-12-21T08:00' para <input type="datetime-local">
+// sin aplicar desfase de zona horaria del navegador sobre una columna TIMESTAMP.
+function aDatetimeLocal(valor) {
+    if (!valor) return '';
+    return String(valor).replace(' ', 'T').slice(0, 16);
+}
+
+// Muestra '2026-12-21 08:00' en la tabla.
+function formatearFechaTabla(valor) {
+    if (!valor) return '-';
+    return String(valor).replace('T', ' ').slice(0, 16);
+}
+
 function limpiarFormulario() {
     form.reset();
     inputId.value = '';
@@ -45,7 +56,6 @@ function limpiarFormulario() {
     btnGuardar.textContent = 'Guardar';
     btnCancelar.classList.add('oculto');
 }
-
 
 async function cargarRegistros() {
     try {
@@ -61,7 +71,7 @@ async function cargarRegistros() {
         if (!Array.isArray(data) || data.length === 0) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
-            td.colSpan = 11; 
+            td.colSpan = 11;
             td.className = 'texto-centro';
             td.textContent = 'No hay registros todavía.';
             tr.appendChild(td);
@@ -74,19 +84,14 @@ async function cargarRegistros() {
 
             tr.appendChild(crearCelda(item.id));
             tr.appendChild(crearCelda(item.numero_vuelo));
-            tr.appendChild(crearCelda(item.aerolinea));
+            tr.appendChild(crearCelda(item.aerolinea || '-'));
             tr.appendChild(crearCelda(item.origen));
             tr.appendChild(crearCelda(item.destino));
-            tr.appendChild(crearCelda(item.fecha_salida));
-            tr.appendChild(crearCelda(item.fecha_llegada));
+            tr.appendChild(crearCelda(formatearFechaTabla(item.fecha_salida)));
+            tr.appendChild(crearCelda(formatearFechaTabla(item.fecha_llegada)));
             tr.appendChild(crearCelda(item.estado));
             tr.appendChild(crearCelda(item.capacidad));
             tr.appendChild(crearCelda(`$${Number(item.precio_base).toFixed(2)}`));
-            tr.appendChild(crearCelda(
-                item.fecha_registro
-                    ? new Date(item.fecha_registro).toLocaleString('es-EC')
-                    : '-'
-            ));
 
             const tdAcciones = document.createElement('td');
 
@@ -127,8 +132,8 @@ async function prepararEdicion(id) {
         inputAerolinea.value = data.aerolinea;
         inputOrigen.value = data.origen;
         inputDestino.value = data.destino;
-        inputFechaSalida.value = data.fecha_salida;
-        inputFechaLlegada.value = data.fecha_llegada;
+        inputFechaSalida.value = aDatetimeLocal(data.fecha_salida);
+        inputFechaLlegada.value = aDatetimeLocal(data.fecha_llegada);
         inputEstado.value = data.estado;
         inputCapacidad.value = data.capacidad;
         inputPrecioBase.value = data.precio_base;
@@ -147,10 +152,10 @@ async function guardarRegistro(e) {
     e.preventDefault();
 
     const payload = {
-        numero_vuelo: inputNumeroVuelo.value.trim(),
+        numero_vuelo: inputNumeroVuelo.value.trim().toUpperCase(),
         aerolinea: inputAerolinea.value.trim(),
-        origen: inputOrigen.value.trim(),
-        destino: inputDestino.value.trim(),
+        origen: inputOrigen.value.trim().toUpperCase(),
+        destino: inputDestino.value.trim().toUpperCase(),
         fecha_salida: inputFechaSalida.value,
         fecha_llegada: inputFechaLlegada.value,
         estado: inputEstado.value.trim(),
@@ -175,7 +180,7 @@ async function guardarRegistro(e) {
         }
 
         mostrarMensaje(
-            id ? `Registro #${id} actualizado (HTTP ${res.status}).` : `Registro creado (HTTP ${res.status}).`,
+            id ? `Vuelo #${id} actualizado (HTTP ${res.status}).` : `Vuelo creado (HTTP ${res.status}).`,
             'exito'
         );
         limpiarFormulario();
@@ -186,7 +191,7 @@ async function guardarRegistro(e) {
 }
 
 async function eliminarRegistro(id) {
-    if (!confirm(`¿Seguro que deseas eliminar el registro #${id}?`)) return;
+    if (!confirm(`¿Seguro que deseas eliminar el vuelo #${id}?`)) return;
 
     try {
         const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
@@ -199,7 +204,7 @@ async function eliminarRegistro(id) {
         if (inputId.value === String(id)) {
             limpiarFormulario();
         }
-        mostrarMensaje(`Registro #${id} eliminado (HTTP ${res.status}).`, 'exito');
+        mostrarMensaje(`Vuelo #${id} eliminado (HTTP ${res.status}).`, 'exito');
         cargarRegistros();
     } catch (err) {
         mostrarMensaje(`Error al eliminar: ${err.message}`, 'error');
